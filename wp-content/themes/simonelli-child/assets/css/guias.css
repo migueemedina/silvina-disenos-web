@@ -1,0 +1,93 @@
+/* ══ Guías (índice y página de cada guía) ═════════════════════════════
+   Escrito a mano. Se apoya en landing.css (tokens, .wrap, .rotulo, .h-l, .bajada,
+   .btn, .marco, .campo, .fichas, .guia-card, .guias-grid) y repite .migas de
+   productos.css, que acá no se carga. Escala de espacios: 8 · 12 · 16 · 20 · 24 · 32 · 48. */
+
+.guia{padding-block:clamp(28px,4vw,48px) clamp(56px,7vw,96px);background:var(--lino) var(--fondo-lino) center top/1500px auto repeat}   /* página larga: la trama a tamaño fijo, no estirada */
+.migas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;font:500 .84rem/1.4 var(--texto);color:var(--humo)}
+.migas a{color:var(--humo);text-decoration:none;border-bottom:1px solid transparent;display:inline-block;padding-block:12px;margin-block:-12px}
+.migas a:hover{color:var(--musgo);border-color:currentColor}
+.migas span{opacity:.5}
+
+.guia-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.guia-texto .h-l{margin-top:14px;max-width:22ch}
+.guia-texto .bajada{margin-top:20px;max-width:60ch}
+
+/* cuerpo de la guía */
+.guia-contenido{margin-top:32px;max-width:64ch;font-size:1rem;line-height:1.75;color:var(--humo)}
+.guia-contenido > *:first-child{margin-top:0}
+.guia-contenido h2{margin:40px 0 12px;font:400 1.55rem/1.2 var(--display);color:var(--musgo)}
+.guia-contenido h3{margin:28px 0 8px;font:600 1rem/1.35 var(--texto);color:var(--musgo)}
+.guia-contenido p{margin:0 0 16px}
+.guia-contenido strong{color:var(--musgo);font-weight:600}
+.guia-contenido a{color:var(--roble);font-weight:600;text-underline-offset:3px}
+.guia-contenido ul,.guia-contenido ol{margin:0 0 20px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.guia-contenido ul li{position:relative;padding-left:20px}
+.guia-contenido ul li::before{content:"";position:absolute;left:0;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--apoyo)}
+.guia-contenido ol{counter-reset:paso}
+.guia-contenido ol li{position:relative;padding-left:44px;min-height:30px;counter-increment:paso}
+.guia-contenido ol li::before{content:counter(paso);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:var(--hondo);color:var(--sobre-hondo);font:400 .95rem/1 var(--display)}
+/* tabla de comparación */
+.guia-contenido table{width:100%;margin:8px 0 24px;border-collapse:collapse;font-size:.92rem;line-height:1.5;background:var(--papel);border:1px solid var(--linea)}
+.guia-contenido th,.guia-contenido td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--linea)}
+.guia-contenido th{font:600 11px/1.3 var(--texto);letter-spacing:.12em;text-transform:uppercase;color:var(--apoyo);background:var(--yeso)}
+.guia-contenido tr:last-child td{border-bottom:0}
+.guia-contenido td:first-child{color:var(--musgo);font-weight:600;white-space:nowrap}
+/* recuadro de dato */
+.guia-contenido .dato-clave{margin:24px 0;padding:16px 20px;background:var(--papel);border-left:3px solid var(--apoyo);color:var(--musgo)}
+.guia-contenido .dato-clave p:last-child{margin:0}
+@media (max-width:640px){
+  .guia-contenido table,.guia-contenido tbody,.guia-contenido tr,.guia-contenido td{display:block}
+  .guia-contenido thead{display:none}
+  .guia-contenido tr{padding:12px 16px;border-bottom:1px solid var(--linea)}
+  .guia-contenido tr:last-child{border-bottom:0}
+  .guia-contenido td{padding:0;border:0}
+  .guia-contenido td:first-child{margin-bottom:4px;white-space:normal}
+  .guia-contenido td[data-rotulo]::before{content:attr(data-rotulo) ": ";font-weight:600;color:var(--musgo)}
+}
+
+/* columna derecha: imagen y llamado, fijos mientras se lee */
+.guia-lado{position:sticky;top:96px;display:flex;flex-direction:column;gap:24px}
+.guia-fig{max-width:none}
+.guia-fig .marco-caja{aspect-ratio:4/3}
+.guia-cta{padding:28px;background:var(--hondo) var(--fondo-oliva) center/cover no-repeat;color:var(--sobre-hondo)}
+.guia-cta .rotulo{color:var(--roble-sobre-hondo)}
+.guia-cta-tit{margin:12px 0 20px;font:400 1.3rem/1.3 var(--display)}
+.guia-cta .btn--roble{background:var(--accion-clara);border-color:var(--accion-clara);color:var(--sobre-accion-clara)}
+.guia-cta .btn--roble:hover{background:var(--accion-clara-hover)}
+.guia-cta :focus-visible{outline-color:var(--accion-clara)}
+.guia-cta-saber{list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid color-mix(in srgb,var(--sobre-hondo) 20%,transparent);display:flex;flex-direction:column;gap:8px;font-size:.84rem;line-height:1.4}
+.guia-cta-saber li{position:relative;padding-left:16px}
+.guia-cta-saber li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--accion-clara)}
+@media (max-width:900px){
+  .guia-grid{grid-template-columns:1fr}
+  .guia-lado{position:static}
+  .guia-fig{display:none}
+}
+
+/* selector «¿Qué cortina me conviene?» */
+.selector{margin:32px 0;padding:28px;background:var(--papel);border:1px solid var(--linea);box-shadow:var(--sombra);color:var(--musgo)}
+.selector-tit{margin:0 0 20px;font:400 1.4rem/1.2 var(--display)}
+.selector fieldset.campo{margin-bottom:20px}
+.selector-falta{margin:0}
+.selector-res{margin-top:4px;padding:24px;background:var(--hondo);color:var(--sobre-hondo)}
+.selector-res[hidden]{display:none}
+.selector-res .rotulo{color:var(--roble-sobre-hondo)}
+.selector-res-tit{margin:12px 0 8px;font:400 1.6rem/1.2 var(--display)}
+.selector-res-por{margin:0;font-size:.95rem;line-height:1.6;color:color-mix(in srgb,var(--sobre-hondo) 88%,transparent)}
+.selector-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.selector-res .btn--roble{background:var(--accion-clara);border-color:var(--accion-clara);color:var(--sobre-accion-clara)}
+.selector-res .btn--roble:hover{background:var(--accion-clara-hover)}
+.selector-res .btn--linea{border-color:rgba(246,238,225,.6);color:var(--sobre-hondo)}
+.selector-res .btn--linea:hover{background:var(--sobre-hondo);color:var(--hondo)}
+.selector-res :focus-visible{outline-color:var(--accion-clara)}
+@media (max-width:520px){.selector{padding:20px}.selector-ctas .btn{width:100%;justify-content:center}}
+
+/* otras guías e índice */
+.guia-otras{margin-top:clamp(48px,7vw,80px);padding-top:clamp(32px,5vw,48px);border-top:1px solid var(--linea-fuerte)}
+.guia-otras .h-m{margin:0;font-weight:400}
+.guias-grid--indice{margin-top:40px}
+
+/* ronda 11 · celular: trama de lino a tamaño fijo */
+@media (max-width:720px){.guia{background-size:760px auto}}

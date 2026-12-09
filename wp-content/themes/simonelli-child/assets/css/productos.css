@@ -1,0 +1,166 @@
+/* ══ Catálogo y ficha de producto ═════════════════════════════════════
+   Escrito a mano (no lo genera el sincronizador). Se apoya en landing.css:
+   tokens (--lino, --musgo = tinta, --roble = acción, --apoyo, --tinte, --hondo…),
+   tipografías, .wrap, .sec, .rotulo, .h-l, .bajada, .btn, .marco, .chico.
+   Ronda 8: tarjetas con contraste (blancas sobre banda salvia), grupos con
+   título y arreglos de la auditoría de UI/UX. */
+
+/* ── migas */
+.migas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;font:500 .84rem/1.4 var(--texto);color:var(--humo)}
+.migas a{color:var(--humo);text-decoration:none;border-bottom:1px solid transparent;display:inline-block;padding-block:12px;margin-block:-12px}
+.migas a:hover{color:var(--musgo);border-color:currentColor}
+.migas span{opacity:.5}
+
+/* ── precio «desde … + IVA» (catálogo, ficha y portada) */
+.desde{font-variant-numeric:tabular-nums;white-space:nowrap}
+.desde small{font:500 max(12px,.62em)/1 var(--texto);letter-spacing:.01em;color:var(--humo)}
+.desde .woocommerce-Price-currencySymbol{margin-right:.08em}
+
+/* ── cabecera del catálogo */
+.catalogo-cab{padding-bottom:clamp(24px,3vw,34px)}
+.catalogo-cab .h-l{margin-top:16px;max-width:20ch}
+.catalogo-cab .bajada{margin-top:18px}
+.catalogo-filtros{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(26px,3.5vw,36px)}
+.catalogo-filtros a{
+  display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 15px;
+  background:var(--papel);border:1px solid var(--borde-control);border-radius:2px;text-decoration:none;
+  font:500 .86rem/1 var(--texto);color:var(--musgo);transition:background .18s,border-color .18s,color .18s;
+}
+.catalogo-filtros a span{font-size:.74rem;color:var(--humo);font-variant-numeric:tabular-nums}
+.catalogo-filtros a:hover{border-color:var(--musgo)}
+.catalogo-filtros a[aria-current="page"]{background:var(--musgo);border-color:var(--musgo);color:var(--lino)}
+.catalogo-filtros a[aria-current="page"] span{color:color-mix(in srgb,var(--lino) 75%,transparent)}
+@media (max-width:640px){
+  .catalogo-filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;
+    margin-inline:calc(-1 * clamp(16px,4vw,44px));padding:2px clamp(16px,4vw,44px);
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+  .catalogo-filtros::-webkit-scrollbar{display:none}
+  .catalogo-filtros a{flex:none;min-height:44px;scroll-snap-align:start}
+}
+
+/* ── cuerpo: banda salvia para que las tarjetas blancas resalten */
+.catalogo-cuerpo{background:var(--tinte) var(--fondo-catalogo) center/cover no-repeat;padding-block:clamp(36px,5vw,64px) clamp(56px,7vw,96px);border-top:1px solid var(--linea)}
+.catalogo-grupo{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:clamp(34px,4.5vw,56px) 0 clamp(16px,2vw,22px)}
+.catalogo-grupo:first-child{margin-top:0}
+.catalogo-grupo .h-m{margin:0}
+.catalogo-grupo .chico{margin:0;flex:1 1 280px;max-width:60ch}
+.catalogo-grupo-ver{font:600 .86rem/1 var(--texto);color:var(--roble);text-decoration:underline;text-underline-offset:3px;padding-block:12px;margin-block:-12px}
+.catalogo-grupo-ver:hover{color:var(--roble-hover)}
+
+/* ── tarjetas */
+.catalogo-grilla{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+@media (max-width:1100px){.catalogo-grilla{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.catalogo-grilla{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.pcard{
+  position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;
+  background:var(--papel);border:1px solid color-mix(in srgb,var(--musgo) 14%,transparent);border-radius:3px;
+  box-shadow:0 1px 2px rgba(34,36,29,.06),0 10px 24px -18px rgba(34,36,29,.35);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.pcard:hover{transform:translateY(-4px);border-color:var(--roble);box-shadow:0 2px 4px rgba(34,36,29,.08),0 22px 40px -22px rgba(34,36,29,.55)}
+.pcard-foto{display:block;background:var(--yeso);border-bottom:1px solid color-mix(in srgb,var(--musgo) 10%,transparent)}
+.pcard-foto img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.pcard-cuerpo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pcard-cat{margin:0;font:600 11px/1.3 var(--texto);letter-spacing:.12em;text-transform:uppercase;color:var(--apoyo)}
+.pcard-tit{margin:0;font:600 1.06rem/1.25 var(--display);color:var(--musgo)}
+.pcard-tit a{color:inherit;text-decoration:none}
+.pcard-tit a::after{content:"";position:absolute;inset:0}           /* toda la tarjeta se toca */
+.pcard-tit a:focus-visible{outline:none}
+.pcard:has(.pcard-tit a:focus-visible){outline:2px solid var(--roble);outline-offset:3px}
+.pcard-uso{margin:0;font-size:.84rem;line-height:1.4;color:var(--humo)}
+.pcard-colores{margin:2px 0 0;display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--humo)}
+.pcard-chips{display:inline-flex}
+.pcard-chips i{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--papel);box-shadow:0 0 0 1px rgba(34,36,29,.25);margin-left:-4px}
+.pcard-chips i:first-child{margin-left:0}
+.pcard-pie{margin-top:auto;padding-top:10px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;border-top:1px solid var(--linea)}
+.pcard-precio{margin:0;font:600 1.12rem/1.2 var(--display);color:var(--musgo)}
+.pcard-ver{flex:none;display:inline-flex;align-items:center;gap:5px;font:600 .82rem/1 var(--texto);color:var(--roble);transition:gap .2s}
+.pcard:hover .pcard-ver{gap:9px}
+@media (max-width:760px){
+  .pcard-cuerpo{padding:12px 12px 13px}
+  .pcard-tit{font-size:.96rem}.pcard-precio{font-size:1rem}.pcard-uso{font-size:.8rem}
+  .pcard-pie{flex-direction:column;align-items:flex-start}
+  .pcard-ver{display:none}
+}
+@media (prefers-reduced-motion: reduce){.pcard,.pcard:hover{transition:none;transform:none}}
+
+/* paginación */
+.navigation.pagination{margin-top:36px}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap}
+.nav-links .page-numbers{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border:1px solid var(--borde-control);background:var(--papel);text-decoration:none;color:var(--musgo);font-size:.88rem}
+.nav-links .page-numbers.current{background:var(--musgo);color:var(--lino);border-color:var(--musgo)}
+
+.catalogo-nota{margin:clamp(30px,4vw,44px) 0 0;max-width:72ch}
+.catalogo-cta{
+  margin-top:clamp(26px,3.5vw,40px);padding:clamp(22px,3vw,32px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  background:var(--hondo);color:var(--sobre-hondo);
+}
+.catalogo-cta .rotulo{color:var(--roble-sobre-hondo)}
+.catalogo-cta .rotulo::before{background:var(--roble-sobre-hondo)}
+.catalogo-cta-tit{margin:10px 0 0;font:500 clamp(1.25rem,2.2vw,1.6rem)/1.2 var(--display);max-width:30ch}
+.catalogo-cta .btn--roble{background:var(--accion-clara);border-color:var(--accion-clara);color:var(--sobre-accion-clara)}
+.catalogo-cta .btn--roble:hover{background:var(--accion-clara-hover)}
+.catalogo-cta :focus-visible{outline-color:var(--accion-clara)}
+
+/* ── ficha (main.pficha: «.ficha» ya es la opción del formulario de la landing) */
+.pficha{padding-block:clamp(28px,4vw,48px) clamp(56px,7vw,96px)}
+.ficha-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(26px,4.5vw,64px);align-items:start}
+@media (max-width:860px){.ficha-grid{grid-template-columns:1fr}}
+.ficha-foto{max-width:none;position:sticky;top:96px}
+@media (max-width:860px){.ficha-foto{position:static;max-width:560px}}
+.ficha-foto .marco-caja{aspect-ratio:1}
+.ficha-info .rotulo a{color:inherit;text-decoration:none}
+.ficha-info .rotulo a:hover{text-decoration:underline}
+.ficha-info .h-l{margin-top:14px}
+.ficha-precio{margin:18px 0 0;font:600 clamp(1.6rem,3vw,2.1rem)/1.1 var(--display);color:var(--musgo)}
+.ficha-incluye{list-style:none;margin:12px 0 0;padding:12px 14px;display:flex;flex-direction:column;gap:5px;
+  background:var(--yeso);border-left:3px solid var(--apoyo);font-size:.9rem;line-height:1.45;color:var(--humo);max-width:56ch}
+.ficha-incluye b{color:var(--musgo);font-weight:600}
+.ficha-desc{margin-top:22px;font-size:1.02rem;line-height:1.7;color:var(--humo);max-width:58ch}
+.ficha-desc p{margin:0 0 12px}
+.ficha-colores{margin-top:26px;padding-top:22px;border-top:1px solid var(--linea)}
+.ficha-colores ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 16px}
+/* informativos, no botones: sin caja (auditoría P2-9) */
+.ficha-colores li{display:flex;align-items:center;gap:9px;font-size:.88rem;line-height:1.25;color:var(--musgo)}
+.ficha-colores li i{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(34,36,29,.22)}
+.ficha-colores .chico{margin:14px 0 0}
+.ficha-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+/* en el celular la barra fija ya trae «Contanos tu proyecto» y «WhatsApp» con este producto (auditoría P2-6) */
+@media (max-width:760px){.simonelli-producto .ficha-ctas{display:none}}
+.ficha-saber{list-style:none;margin:26px 0 0;padding:20px 0 0;border-top:1px solid var(--linea);display:flex;flex-direction:column;gap:9px;font-size:.9rem;line-height:1.45;color:var(--humo)}
+.ficha-saber li{position:relative;padding-left:16px}
+.ficha-saber li::before{content:"";position:absolute;left:0;top:.52em;width:6px;height:6px;border-radius:50%;background:var(--apoyo)}
+.ficha-saber b{color:var(--musgo);font-weight:600}
+.ficha-otros{margin-top:clamp(56px,7vw,88px);padding:clamp(30px,4vw,48px) clamp(16px,3vw,32px);background:var(--tinte);border-radius:3px}
+.h-m{margin:0 0 clamp(18px,2.4vw,26px);font:600 clamp(1.4rem,2.6vw,1.9rem)/1.15 var(--display);color:var(--musgo)}
+.ficha-otros > p{margin-top:24px}
+
+/* ronda 9 · fondos con textura (los define landing.css; en modo oscuro no hay) */
+.catalogo-cab,.pficha{background:var(--lino) var(--fondo-lino) center/cover no-repeat}
+.ficha-otros{background:var(--tinte) var(--fondo-catalogo) center/cover no-repeat}
+
+/* ── ronda 10 · tipografía nueva (Montserrat es más ancha) y retoques del catálogo ── */
+/* la textura salvia, más suave: no compite con las tarjetas */
+.catalogo-cuerpo,.ficha-otros{background:linear-gradient(color-mix(in srgb,var(--tinte) 62%,transparent),color-mix(in srgb,var(--tinte) 62%,transparent)),var(--tinte) var(--fondo-catalogo) center/cover no-repeat}
+/* pie de la tarjeta: precio a la izquierda y sólo la flecha a la derecha (el texto «Ver» no entraba) */
+.pcard-pie{align-items:center}
+.pcard-ver{font-size:0;gap:0;width:30px;height:30px;justify-content:center;border:1px solid color-mix(in srgb,var(--roble) 45%,transparent);border-radius:50%;transition:background .2s,color .2s}
+.pcard-ver svg{width:14px;height:14px}
+.pcard:hover .pcard-ver{gap:0;background:var(--roble);color:var(--sobre-roble)}
+.pcard-precio{white-space:nowrap}
+.pcard-precio .desde small{font-size:11.5px}
+/* título de grupo: el enlace a la familia, al borde derecho */
+.catalogo-grupo{align-items:baseline}
+.catalogo-grupo-ver{margin-left:auto;white-space:nowrap}
+.pcard-tit,.pcard-precio,.ficha-precio,.catalogo-cta-tit,.h-m{font-weight:400}
+
+/* ── auditoría de diseño (herramientas/auditoria/AUDITORIA-DISENO.md) ── */
+/* A1 + B1 · el precio entra en la tarjeta: número arriba, unidad abajo */
+.pcard-precio{white-space:normal}
+.pcard-precio .desde{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.28em;white-space:normal}
+.pcard-precio .desde small:last-child{flex-basis:100%;margin-top:4px}
+@media (max-width:760px){.pcard-pie{align-items:flex-start}}
+/* B11 */ .pcard-colores{flex-wrap:wrap;row-gap:3px;white-space:nowrap}
+/* C7 + C8 · títulos equilibrados y contenido de tarjetas hermanas a la misma altura */
+.pcard-tit{text-wrap:balance;min-height:2.5em}
+@media (max-width:760px){.pcard-cat{min-height:2.6em}}
